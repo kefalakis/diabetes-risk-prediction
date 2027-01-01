@@ -9,7 +9,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-from diabetes_risk.config import TrainingConfig
+from diabetes_risk.config import LOSSES, TrainingConfig
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +36,7 @@ class Trainer:
         self.model = model.to(device)
         self.config = config
         self.device = device
-        self.criterion = nn.BCEWithLogitsLoss()
+        self.criterion = LOSSES[config.loss]()
         self.optimizer = torch.optim.Adam(model.parameters(), lr=config.learning_rate)
 
     def fit(

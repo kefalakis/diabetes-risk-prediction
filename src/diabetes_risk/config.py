@@ -11,6 +11,10 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from torch import nn
+
+# Losses that compare logits with 0/1 labels. Add a line to support another one.
+LOSSES = {"BCEWithLogitsLoss": nn.BCEWithLogitsLoss}
 
 TYPES = {"str": str, "bool": bool, "int": int, "float": (int, float)}
 
@@ -64,11 +68,14 @@ class ModelConfig:
 class TrainingConfig:
     epochs: int = 100
     learning_rate: float = 0.001
+    loss: str = "BCEWithLogitsLoss"
 
     def __post_init__(self) -> None:
         check_types(self)
         if self.epochs < 1 or self.learning_rate <= 0:
             raise ValueError("epochs must be at least 1 and learning_rate positive")
+        if self.loss not in LOSSES:
+            raise ValueError(f"loss must be one of {', '.join(LOSSES)}, not {self.loss!r}")
 
 
 @dataclass(frozen=True)

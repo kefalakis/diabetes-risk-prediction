@@ -57,6 +57,7 @@ def test_dict_round_trip():
         "name: bad\ntraining: {learning_rate: 1e-4}",
         "name: bad\ntraining: {learning_rate: .nan}",
         "name: bad\ntraining: {epochs: 1.5}",
+        "name: bad\ntraining: {loss: BCELoss}",
         "name: bad\nmodel: {hidden_sizes: [64.5]}",
         "name: ../x",
         "name: copied_from_another_file",

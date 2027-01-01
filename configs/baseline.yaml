@@ -17,11 +17,13 @@ model:
 training:
   epochs: 100
   learning_rate: 0.001
+  loss: BCEWithLogitsLoss
 
 threshold:
   value: 0.5
   tune: false
-  # Only used when tune is true
+  # Only used when tune is true: try every threshold from start to stop and keep the one with
+  # the highest recall, as long as its precision (not the threshold itself) is at least this
   min_precision: 0.65
   start: 0.10
   stop: 0.91
