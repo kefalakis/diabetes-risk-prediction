@@ -1,24 +1,19 @@
 # Diabetes Risk Prediction
 
-A PyTorch neural network that estimates diabetes risk from 21 health survey answers, to help decide which patients to
-test first.
-
-> **Screening aid, not a diagnosis.** This is a learning project and has not been validated for clinical use.
-
-**In short:** the final model finds 93% of the people with prediabetes or diabetes, and this holds on 203,680 people it
-had never seen. The price is many false alarms: at the original data's 14% prevalence, about 1 in 4 people it
-flags has the condition.
+Udacity Deep Learning nanodegree project 1. A PyTorch neural network-based diabetes risk prediction model using real CDC health survey data.
 
 ## The problem
 
-A hospital network cannot run full diabetes tests on every patient. A pre-screening model can put the patients most
-likely to have diabetes first. Missing a diabetic patient costs more than an unnecessary test, so **recall** is the main
-metric, as long as precision stays acceptable.
+Work with a dataset containing 21 diverse health and lifestyle features (including age, BMI, blood pressure, smoking status, physical activity, and medical history) to predict diabetes risk.
+- Apply fundamental deep learning concepts.
+- Design a multi-layer perceptron (MLP) architecture.
+- Implement proper data preprocessing for mixed data types.
+- Select appropriate evaluation metrics that prioritize clinical relevance over raw accuracy. 
+- Outuput a trained PyTorch model with a comprehensive evaluation report.
 
 ## Data
 
-The [CDC Diabetes Health Indicators](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset)
-dataset, from the BRFSS telephone survey. Training uses a [balanced subset](data/data_dictionary.md):
+The [CDC Diabetes Health Indicators](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset) dataset, from the BRFSS telephone survey. This project uses a balanced subset:
 
 - 50,000 people, half of them with prediabetes or diabetes
 - 21 features, such as blood pressure, BMI, age, general health and physical activity
@@ -164,14 +159,6 @@ poetry run pre-commit install   # optional: run these checks on every commit
 - The survey answers are self-reported, and prediabetes and diabetes count as one group.
 - The unseen data comes from the same 2015 survey. Other years, countries or hospital patients could give other results.
 - Performance has not been compared between groups such as age, sex or income.
-
-## Roadmap
-
-- [x] Jupyter notebook and data
-- [x] Python package with configurable experiments
-- [x] Evaluation on original CDC data the model has never seen
-- [ ] Early stopping and weight decay
-- [ ] Web API
 
 ## Credits
 
