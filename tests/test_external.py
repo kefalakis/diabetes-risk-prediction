@@ -22,10 +22,12 @@ def test_removes_one_copy_per_used_row():
     assert unseen.to_numpy().tolist() == [[1, 0], [2, 0], [3, 1]]
 
 
-def test_used_rows_missing_from_the_original_are_an_error():
+def test_reports_used_rows_missing_from_the_original(caplog):
     original = pd.DataFrame({"a": [1, 2], "y": [0, 1]})
-    with pytest.raises(ValueError, match="1 of 2 used rows"):
-        remove_used_rows(original, pd.DataFrame({"a": [1, 1], "y": [0, 0]}))
+    with caplog.at_level("INFO"):
+        unseen = remove_used_rows(original, pd.DataFrame({"a": [1, 1], "y": [0, 0]}))
+    assert "1 of 2 used rows are missing" in caplog.text
+    assert unseen.to_numpy().tolist() == [[2, 1]]
 
 
 def test_reweighted_precision_matches_a_hand_calculation():

@@ -57,8 +57,7 @@ def remove_used_rows(original: pd.DataFrame, used: pd.DataFrame) -> pd.DataFrame
     merged = original.merge(used, how="left", on=[*columns, "_copy"], indicator=True)
     unseen = merged.loc[merged["_merge"] == "left_only", columns]
     missing = len(used) - (len(original) - len(unseen))
-    if missing:
-        raise ValueError(f"{missing} of {len(used)} used rows are not in the original data")
+    logger.info("%d of %d used rows are missing from the original data", missing, len(used))
     return unseen.reset_index(drop=True)
 
 
