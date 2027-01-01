@@ -9,7 +9,7 @@ Work with a dataset containing 21 diverse health and lifestyle features (includi
 - Design a multi-layer perceptron (MLP) architecture.
 - Implement proper data preprocessing for mixed data types.
 - Select appropriate evaluation metrics that prioritize clinical relevance over raw accuracy. 
-- Outuput a trained PyTorch model with a comprehensive evaluation report.
+- Output a trained PyTorch model with a comprehensive evaluation report.
 
 ## Data
 
