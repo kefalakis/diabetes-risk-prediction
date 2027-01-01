@@ -1,0 +1,30 @@
+# Reference file: lists every setting. The other files only list what they change.
+name: baseline
+description: Two hidden layers with default settings
+seed: 42
+
+data:
+  path: data/diabetes_data.csv
+  target: Diabetes_binary
+  val_size: 0.2
+  test_size: 0.2
+  batch_size: 64
+
+model:
+  hidden_sizes: [64, 32]
+  dropout: 0.0
+
+training:
+  epochs: 100
+  learning_rate: 0.001
+  loss: BCEWithLogitsLoss
+
+threshold:
+  value: 0.5
+  tune: false
+  # Only used when tune is true: try every threshold from start to stop and keep the one with
+  # the highest recall, as long as its precision (not the threshold itself) is at least this
+  min_precision: 0.65
+  start: 0.10
+  stop: 0.91
+  step: 0.05

@@ -1,0 +1,4 @@
+name: narrower
+description: First hidden layer has 32 units instead of 64
+model:
+  hidden_sizes: [32, 32]

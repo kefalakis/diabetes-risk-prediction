@@ -1,0 +1,4 @@
+name: higher_lr
+description: Baseline with learning rate 0.01
+training:
+  learning_rate: 0.01

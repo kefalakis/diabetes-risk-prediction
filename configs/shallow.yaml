@@ -1,0 +1,4 @@
+name: shallow
+description: One hidden layer instead of two
+model:
+  hidden_sizes: [64]

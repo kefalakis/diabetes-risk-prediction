@@ -1,0 +1,10 @@
+name: combined_threshold
+description: Combined model with the decision threshold tuned for recall
+model:
+  hidden_sizes: [64]
+  dropout: 0.3
+training:
+  learning_rate: 0.0001
+threshold:
+  tune: true
+  min_precision: 0.65
