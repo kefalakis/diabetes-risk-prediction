@@ -1,0 +1,7 @@
+name: combined
+description: One hidden layer, dropout 0.3 and learning rate 0.0001
+model:
+  hidden_sizes: [64]
+  dropout: 0.3
+training:
+  learning_rate: 0.0001

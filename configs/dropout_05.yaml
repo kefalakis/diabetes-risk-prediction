@@ -1,0 +1,4 @@
+name: dropout_05
+description: Baseline with dropout 0.5
+model:
+  dropout: 0.5
